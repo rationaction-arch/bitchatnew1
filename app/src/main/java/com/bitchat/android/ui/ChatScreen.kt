@@ -446,16 +446,24 @@ private fun ChatDialogs(
 
     // About sheet
     var showDebugSheet by remember { mutableStateOf(false) }
+    var showLoRaSettings by remember { mutableStateOf(false) }
     AboutSheet(
         isPresented = showAppInfo,
         onDismiss = onAppInfoDismiss,
-        onShowDebug = { showDebugSheet = true }
+        onShowDebug = { showDebugSheet = true },
+        onShowLoRaSettings = { showLoRaSettings = true }
     )
     if (showDebugSheet) {
         com.bitchat.android.ui.debug.DebugSettingsSheet(
             isPresented = showDebugSheet,
             onDismiss = { showDebugSheet = false },
             meshService = viewModel.meshService
+        )
+    }
+    if (showLoRaSettings) {
+        LoRaSettingsSheet(
+            meshService = viewModel.meshService,
+            onDismiss = { showLoRaSettings = false }
         )
     }
     

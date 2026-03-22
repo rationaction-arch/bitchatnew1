@@ -16,37 +16,41 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalView
 
-// Colors that match the iOS bitchat theme
+// MeshWave theme — Dark + Electric Blue
 private val DarkColorScheme = darkColorScheme(
-    primary = Color(0xFF39FF14),        // Bright green (terminal-like)
+    primary = Color(0xFF0A84FF),        // Electric blue
     onPrimary = Color.Black,
-    secondary = Color(0xFF2ECB10),      // Darker green
-    onSecondary = Color.Black,
-    background = Color.Black,
-    onBackground = Color(0xFF39FF14),   // Green on black
-    surface = Color(0xFF111111),        // Very dark gray
-    onSurface = Color(0xFF39FF14),      // Green text
+    secondary = Color(0xFF0066CC),      // Deep blue
+    onSecondary = Color.White,
+    background = Color(0xFF0D1117),     // GitHub-dark background
+    onBackground = Color(0xFF0A84FF),   // Blue on dark
+    surface = Color(0xFF161B22),        // Dark surface
+    onSurface = Color(0xFF0A84FF),      // Blue text
     error = Color(0xFFFF5555),          // Red for errors
     onError = Color.Black,
     tertiary = Color(0x99EBEBF5),
+    primaryContainer = Color(0xFF1A3A5C),  // Muted blue container
+    onPrimaryContainer = Color(0xFF80BFFF), // Light blue on container
 )
 
 private val LightColorScheme = lightColorScheme(
-    primary = Color(0xFF008000),        // Dark green
+    primary = Color(0xFF0066CC),        // Deep blue
     onPrimary = Color.White,
-    secondary = Color(0xFF006600),      // Even darker green
+    secondary = Color(0xFF004999),      // Even deeper blue
     onSecondary = Color.White,
     background = Color.White,
-    onBackground = Color(0xFF008000),   // Dark green on white
-    surface = Color(0xFFF8F8F8),        // Very light gray
-    onSurface = Color(0xFF008000),      // Dark green text
+    onBackground = Color(0xFF0066CC),   // Blue on white
+    surface = Color(0xFFF0F6FF),        // Very light blue tint
+    onSurface = Color(0xFF0066CC),      // Blue text
     error = Color(0xFFCC0000),          // Dark red for errors
     onError = Color.White,
-    tertiary = Color(0x993C3C43)
+    tertiary = Color(0x993C3C43),
+    primaryContainer = Color(0xFFDCEBFF),  // Light blue container
+    onPrimaryContainer = Color(0xFF003366), // Dark blue on container
 )
 
 @Composable
-fun BitchatTheme(
+fun MeshWaveTheme(
     darkTheme: Boolean? = null,
     content: @Composable () -> Unit
 ) {

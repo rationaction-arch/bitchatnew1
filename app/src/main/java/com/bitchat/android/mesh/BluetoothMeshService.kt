@@ -54,6 +54,8 @@ class BluetoothMeshService(private val context: Context) {
     private val messageHandler = MessageHandler(myPeerID, context.applicationContext)
     internal val connectionManager = BluetoothConnectionManager(context, myPeerID, fragmentManager) // Made internal for access
     private val packetProcessor = PacketProcessor(myPeerID)
+    // ESP32 LoRa bridge manager — handles long-range communication via ESP32 + LoRa
+    val esp32BridgeManager = ESP32BridgeManager(context, serviceScope)
     private lateinit var gossipSyncManager: GossipSyncManager
     // Service-level notification manager for background (no-UI) DMs
     private val serviceNotificationManager = com.bitchat.android.ui.NotificationManager(
@@ -284,7 +286,12 @@ class BluetoothMeshService(private val context: Context) {
             override fun sendPacket(packet: BitchatPacket) {
                 // Sign the packet before broadcasting
                 val signedPacket = signPacketBeforeBroadcast(packet)
+                // Send via BLE mesh (existing short-range)
                 connectionManager.broadcastPacket(RoutedPacket(signedPacket))
+                // Also send via ESP32 LoRa bridge (new long-range)
+                if (esp32BridgeManager.isConnected()) {
+                    esp32BridgeManager.forwardToESP32(signedPacket)
+                }
             }
             
             override fun relayPacket(routed: RoutedPacket) {
@@ -635,13 +642,21 @@ class BluetoothMeshService(private val context: Context) {
         
         if (connectionManager.startServices()) {
             isActive = true
-            
+
             // Start periodic announcements for peer discovery and connectivity
             sendPeriodicBroadcastAnnounce()
             Log.d(TAG, "Started periodic broadcast announcements (every 30 seconds)")
             // Start periodic syncs
             gossipSyncManager.start()
             Log.d(TAG, "GossipSyncManager started")
+
+            // Start ESP32 LoRa bridge manager — scans for ESP32 nodes in parallel
+            esp32BridgeManager.onPacketReceived = { packet, peerID ->
+                // Inject LoRa-received packets into the mesh pipeline
+                packetProcessor.processPacket(RoutedPacket(packet, peerID, "lora:esp32"))
+            }
+            esp32BridgeManager.start()
+            Log.d(TAG, "ESP32 LoRa Bridge Manager started")
         } else {
             Log.e(TAG, "Failed to start Bluetooth services")
         }
@@ -667,6 +682,8 @@ class BluetoothMeshService(private val context: Context) {
             delay(200) // Give leave message time to send
             
             // Stop all components
+            esp32BridgeManager.stop()
+            Log.d(TAG, "ESP32 Bridge Manager stopped")
             gossipSyncManager.stop()
             Log.d(TAG, "GossipSyncManager stopped")
             connectionManager.stopServices()

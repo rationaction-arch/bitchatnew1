@@ -200,6 +200,7 @@ fun AboutSheet(
     isPresented: Boolean,
     onDismiss: () -> Unit,
     onShowDebug: (() -> Unit)? = null,
+    onShowLoRaSettings: (() -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
@@ -633,6 +634,16 @@ fun AboutSheet(
                                 TextButton(onClick = onShowDebug) {
                                     Text(
                                         text = stringResource(R.string.about_debug_settings),
+                                        fontSize = 13.sp,
+                                        fontFamily = FontFamily.Monospace,
+                                        color = colorScheme.primary
+                                    )
+                                }
+                            }
+                            if (onShowLoRaSettings != null) {
+                                TextButton(onClick = onShowLoRaSettings) {
+                                    Text(
+                                        text = "LoRa Bridge Settings",
                                         fontSize = 13.sp,
                                         fontFamily = FontFamily.Monospace,
                                         color = colorScheme.primary
