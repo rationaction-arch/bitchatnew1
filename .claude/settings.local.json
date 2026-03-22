@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(wc -l /Users/rathindharar.m./Downloads/bitchat-latest-master/app/src/main/java/com/bitchat/android/**/*.kt)",
+      "Bash(./gradlew build:*)",
+      "Bash(chmod +x /Users/rathindharar.m./Downloads/bitchat-latest-master/gradlew)",
+      "Bash(bash /Users/rathindharar.m./Downloads/bitchat-latest-master/gradlew build)",
+      "Bash(java --version)",
+      "Bash(echo $ANDROID_HOME)",
+      "Bash(gh auth:*)",
+      "Bash(brew list:*)"
+    ]
+  }
+}
